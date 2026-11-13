@@ -7,10 +7,10 @@ license.workspace = true
 
 [dependencies]
 sorcerer-core = { path = "../sorcerer-core" }
+chrono = { workspace = true }
 tokio = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-tracing = { workspace = true }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["full"] }

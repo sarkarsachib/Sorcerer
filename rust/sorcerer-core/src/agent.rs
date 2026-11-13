@@ -1,13 +1,15 @@
 //! Agent abstractions and types for agentic reasoning system
 
-use std::collections::HashMap;
+use async_trait::async_trait;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 use uuid::Uuid;
 
 use crate::query::QueryConstraints;
 
 /// Core agent trait that all agent types must implement
+#[async_trait]
 pub trait Agent: Send + Sync {
     /// Returns agent's unique name
     fn name(&self) -> &str;
@@ -23,7 +25,7 @@ pub trait Agent: Send + Sync {
 }
 
 /// Different types of agents in Sorcerer system
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AgentType {
     /// Discovery and exploration agents
     Scout,

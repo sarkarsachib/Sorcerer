@@ -4,5 +4,7 @@
 
 pub mod api;
 pub mod handlers;
+pub mod research_graph;
 
 pub use api::SearchApi;
+pub use research_graph::{GraphEdge, GraphNode, RelationType, ResearchGraph};

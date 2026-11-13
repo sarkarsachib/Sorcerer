@@ -7,13 +7,12 @@ license.workspace = true
 
 [dependencies]
 sorcerer-core = { path = "../sorcerer-core" }
+sorcerer-crawler = { path = "../sorcerer-crawler" }
 tokio = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 uuid = { workspace = true }
 chrono = { workspace = true }
-sqlx = { workspace = true }
-tracing = { workspace = true }
 async-trait = { workspace = true }
 
 [dev-dependencies]
