@@ -12,6 +12,7 @@ pub mod memory_index;
 pub mod permissions;
 pub mod query;
 pub mod result;
+pub mod vector;
 
 pub use agent::{Agent, AgentError, AgentResult, AgentType, ExecutionStatus, Memory, Task};
 
@@ -37,3 +38,5 @@ pub use permissions::{Permission, PermissionManager, PermissionRequest, RiskLeve
 pub use query::{QueryAction, QueryConstraints, QueryMode, SearchQuery};
 
 pub use result::{QueryResult, SearchResult};
+
+pub use vector::{cosine_similarity, similarity_to_score};
