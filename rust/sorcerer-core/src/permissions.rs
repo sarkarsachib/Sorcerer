@@ -45,6 +45,7 @@ pub struct PermissionGrant {
 }
 
 /// Permission manager: tracks granted permissions per agent
+#[derive(Debug, Clone)]
 pub struct PermissionManager {
     /// Global allowed permissions
     global: HashSet<Permission>,

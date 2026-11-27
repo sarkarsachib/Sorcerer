@@ -7,4 +7,5 @@ pub mod handlers;
 pub mod research_graph;
 
 pub use api::SearchApi;
+pub use handlers::{AuthContext, Request, Response, SearchHandlers, USER_ID_HEADER};
 pub use research_graph::{GraphEdge, GraphNode, RelationType, ResearchGraph};
