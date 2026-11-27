@@ -4,6 +4,7 @@
 //! multi-layered architecture including agents, indices, queries, and results.
 
 pub mod agent;
+pub mod arcana;
 pub mod config;
 pub mod error;
 pub mod index;
@@ -13,6 +14,10 @@ pub mod query;
 pub mod result;
 
 pub use agent::{Agent, AgentError, AgentResult, AgentType, ExecutionStatus, Memory, Task};
+
+pub use arcana::{
+    repetition_ratio, ArcanaRanker, ArcanaScore, Penalty, RankConfig, RankSignals, RankWeights,
+};
 
 pub use config::{
     AgentsConfig, ApiConfig, CrawlerConfig, DatabaseConfig, IndexingConfig, SorcererConfig,

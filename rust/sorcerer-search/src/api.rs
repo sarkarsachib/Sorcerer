@@ -1,7 +1,8 @@
 //! VOID SEARCH API - Raw, uncensored search layer
 
 use sorcerer_core::{
-    IndexSearchQuery, IndexStore, MemoryIndex, QueryResult, SearchQuery, SorcererError,
+    ArcanaRanker, IndexSearchQuery, IndexStore, MemoryIndex, QueryResult, SearchQuery,
+    SorcererError,
 };
 use sorcerer_crawler::Crawler;
 use uuid::Uuid;
@@ -10,6 +11,7 @@ use uuid::Uuid;
 pub struct SearchApi {
     index: MemoryIndex,
     crawler: Crawler,
+    ranker: ArcanaRanker,
 }
 
 impl SearchApi {
@@ -18,6 +20,7 @@ impl SearchApi {
         Self {
             index: MemoryIndex::new(),
             crawler: Crawler::new(),
+            ranker: ArcanaRanker::new(),
         }
     }
 
@@ -26,7 +29,19 @@ impl SearchApi {
         Self {
             index,
             crawler: Crawler::new(),
+            ranker: ArcanaRanker::new(),
         }
+    }
+
+    /// Use a custom ARCANA ranker
+    pub fn with_ranker(mut self, ranker: ArcanaRanker) -> Self {
+        self.ranker = ranker;
+        self
+    }
+
+    /// The ranker applied to every result set
+    pub fn ranker(&self) -> &ArcanaRanker {
+        &self.ranker
     }
 
     /// Execute a search query
@@ -53,7 +68,7 @@ impl SearchApi {
 
         // Convert index results to search results
         let mut query_result = QueryResult::new(Uuid::new_v4().to_string());
-        for r in results {
+        for r in self.ranker.rank(results) {
             query_result.add_result(sorcerer_core::SearchResult {
                 id: r.id,
                 title: r.title,

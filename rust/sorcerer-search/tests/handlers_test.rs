@@ -72,12 +72,16 @@ async fn search_finds_indexed_documents() {
 
     assert_eq!(response.status, 200);
     assert_eq!(response.body["total_count"], 1);
+    // The stored trust score is an ARCANA input signal; the returned score is
+    // the final ARCANA rank score and carries its own breakdown.
     let trust = response.body["results"][0]["trust_score"]
         .as_f64()
         .expect("trust score should be numeric");
+    assert!((0.0..=1.0).contains(&trust), "score out of range: {trust}");
+    assert!(trust > 0.0, "score should be positive: {trust}");
     assert!(
-        (trust - 0.9).abs() < 1e-6,
-        "unexpected trust score: {trust}"
+        response.body["results"][0]["metadata"]["arcana"]["score"].is_number(),
+        "ranking breakdown should be attached"
     );
 }
 
